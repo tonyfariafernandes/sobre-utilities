@@ -1,0 +1,252 @@
+# Copyright (C) 2026 Tony Faria-Fernandes
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Sobre Utilities 1.0.0\n"
+"Report-Msgid-Bugs-To: https://github.com/tonyfariafernandes/sobre-utilities/issues\n"
+"POT-Creation-Date: 2026-12-21T15:02:37+00:00\n"
+"PO-Revision-Date: 2026-12-21 15:00+0100\n"
+"Last-Translator: Tony Faria-Fernandes\n"
+"Language-Team: French\n"
+"Language: fr_FR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: sobre-utilities\n"
+
+#. Plugin Name of the plugin
+#: sobre-utilities.php src/Admin/SettingsPage.php:32
+#: src/Admin/SettingsPage.php:93
+msgid "Sobre Utilities"
+msgstr "Sobre Utilities"
+
+#. Plugin URI of the plugin
+#: sobre-utilities.php
+msgid "https://github.com/tonyfariafernandes/sobre-utilities"
+msgstr ""
+
+#. Description of the plugin
+#: sobre-utilities.php
+msgid "Small, focused utilities in one plugin: content duplication, sanitized SVG uploads, code injection, revisions limit, e-mail obfuscation, IndexNow and accessible new-tab links. Each module can be turned on or off."
+msgstr "Des utilitaires simples réunis dans une seule extension : duplication de contenu, envoi de SVG nettoyés, insertion de code, limite des révisions, adresses e-mail masquées, IndexNow et liens nouvel onglet accessibles. Chaque module s’active ou se désactive."
+
+#. Author of the plugin
+#: sobre-utilities.php
+msgid "Tony Faria-Fernandes"
+msgstr ""
+
+#. Author URI of the plugin
+#: sobre-utilities.php
+msgid "https://adoptunsite.fr/"
+msgstr ""
+
+#: src/Admin/SettingsPage.php:41 src/Admin/SettingsPage.php:79
+msgid "Settings"
+msgstr "Réglages"
+
+#: src/Admin/SettingsPage.php:65
+msgid "Content duplication"
+msgstr "Duplication de contenu"
+
+#: src/Admin/SettingsPage.php:65
+msgid "A “Duplicate” link in content lists. The copy is a draft with its terms and custom fields. WooCommerce products keep their own duplication."
+msgstr "Un lien « Dupliquer » dans les listes de contenus. La copie est créée en brouillon, avec ses termes et ses champs personnalisés. Les produits WooCommerce gardent leur propre duplication."
+
+#: src/Admin/SettingsPage.php:66
+msgid "SVG uploads"
+msgstr "Envoi de SVG"
+
+#: src/Admin/SettingsPage.php:66
+msgid "SVG files can be uploaded by the selected roles. Every file is sanitized on upload (scripts, events and remote references removed); a file that cannot be sanitized is rejected."
+msgstr "Les rôles choisis peuvent envoyer des fichiers SVG. Chaque fichier est nettoyé à l’envoi (scripts, événements et références externes retirés) ; un fichier qui ne peut pas être nettoyé est refusé."
+
+#: src/Admin/SettingsPage.php:67 src/Admin/SettingsPage.php:80
+msgid "Code injection"
+msgstr "Insertion de code"
+
+#: src/Admin/SettingsPage.php:67
+msgid "Code typed in the “Code injection” tab is added to the public site, never to the admin."
+msgstr "Le code saisi dans l’onglet « Insertion de code » est ajouté au site public, jamais à l’administration."
+
+#: src/Admin/SettingsPage.php:68
+msgid "Revisions limit"
+msgstr "Limite des révisions"
+
+#: src/Admin/SettingsPage.php:68
+msgid "Keeps a set number of revisions per content; older ones are deleted. A WP_POST_REVISIONS value set in wp-config.php always wins."
+msgstr "Garde un nombre fixe de révisions par contenu ; les plus anciennes sont supprimées. Une valeur WP_POST_REVISIONS définie dans wp-config.php l’emporte toujours."
+
+#: src/Admin/SettingsPage.php:69
+msgid "E-mail obfuscation"
+msgstr "Adresses e-mail masquées"
+
+#: src/Admin/SettingsPage.php:69
+msgid "E-mail addresses and mailto: links on the public site are hidden from address harvesters and keep working for visitors."
+msgstr "Les adresses e-mail et les liens mailto: du site public sont masqués aux robots qui collectent les adresses, et restent utilisables par les visiteurs."
+
+#: src/Admin/SettingsPage.php:70
+msgid "IndexNow"
+msgstr "IndexNow"
+
+#: src/Admin/SettingsPage.php:70
+msgid "Each time public content is published or updated, its URL is sent to Bing and the other IndexNow search engines (not Google). Production sites only. Content excluded from search engines in Yoast SEO or Rank Math is not sent."
+msgstr "À chaque publication ou mise à jour d’un contenu public, son adresse est envoyée à Bing et aux autres moteurs IndexNow (pas Google). Sites de production uniquement. Un contenu exclu des moteurs dans Yoast SEO ou Rank Math n’est pas envoyé."
+
+#: src/Admin/SettingsPage.php:71
+msgid "New-tab links"
+msgstr "Liens nouvel onglet"
+
+#: src/Admin/SettingsPage.php:71
+msgid "Links opening a new tab get a title repeating their label followed by a warning, as accessibility guidelines require."
+msgstr "Les liens qui ouvrent un nouvel onglet reçoivent une infobulle qui reprend leur intitulé, suivie d’un avertissement, comme le demandent les règles d’accessibilité."
+
+#: src/Admin/SettingsPage.php:78
+msgid "Modules"
+msgstr "Modules"
+
+#. translators: %s: link to the author's site
+#: src/Admin/SettingsPage.php:97
+#, php-format
+msgid "Small utilities, nothing more, by %s."
+msgstr "Des utilitaires légers, sans superflu, par %s."
+
+#: src/Admin/SettingsPage.php:101
+msgid "A new IndexNow key has been created."
+msgstr "Une nouvelle clé IndexNow a été créée."
+
+#: src/Admin/SettingsPage.php:103
+msgid "Settings sections"
+msgstr "Sections des réglages"
+
+#: src/Admin/SettingsPage.php:132
+msgid "Enabled"
+msgstr "Activé"
+
+#: src/Admin/SettingsPage.php:155
+msgid "Settings of disabled modules are kept, and used once the module is enabled."
+msgstr "Les réglages d’un module désactivé sont conservés, et utilisés dès qu’il est activé."
+
+#: src/Admin/SettingsPage.php:158
+msgid "Duplicate these post types"
+msgstr "Types de contenu à dupliquer"
+
+#: src/Admin/SettingsPage.php:165
+msgid "None checked: every post type."
+msgstr "Aucun coché : tous les types de contenu."
+
+#: src/Admin/SettingsPage.php:169
+msgid "Roles allowed to upload SVG"
+msgstr "Rôles autorisés à envoyer des SVG"
+
+#: src/Admin/SettingsPage.php:176
+msgid "The role must also be able to upload files."
+msgstr "Le rôle doit aussi pouvoir envoyer des fichiers."
+
+#: src/Admin/SettingsPage.php:180
+msgid "Revisions to keep"
+msgstr "Révisions à conserver"
+
+#: src/Admin/SettingsPage.php:183
+msgid "For every post type (0 = no revisions)."
+msgstr "Pour tous les types de contenu (0 = aucune révision)."
+
+#: src/Admin/SettingsPage.php:185
+msgid "WP_POST_REVISIONS is set in wp-config.php: it wins over these settings."
+msgstr "WP_POST_REVISIONS est défini dans wp-config.php : il l’emporte sur ces réglages."
+
+#: src/Admin/SettingsPage.php:190
+msgid "IndexNow: post types"
+msgstr "IndexNow : types de contenu"
+
+#: src/Admin/SettingsPage.php:197
+msgid "None checked: every public post type."
+msgstr "Aucun coché : tous les types de contenu publics."
+
+#: src/Admin/SettingsPage.php:201
+msgid "New-tab warning"
+msgstr "Avertissement nouvel onglet"
+
+#: src/Admin/SettingsPage.php:203 src/Settings.php:67
+msgid "(new window)"
+msgstr "(nouvelle fenêtre)"
+
+#: src/Admin/SettingsPage.php:204
+msgid "Added after the link label in its title. Empty: the default text, in the site language."
+msgstr "Ajouté après l’intitulé du lien dans son infobulle. Vide : le texte par défaut, dans la langue du site."
+
+#: src/Admin/SettingsPage.php:217
+msgid "The code injection module is disabled: this code is kept but not added to the site."
+msgstr "Le module d’insertion de code est désactivé : ce code est conservé, mais n’est pas ajouté au site."
+
+#: src/Admin/SettingsPage.php:219
+msgid "Analytics, pixels, meta tags, consent scripts... A tracking script must stay subject to the visitor’s consent."
+msgstr "Mesure d’audience, pixels, balises meta, scripts de consentement... Un script de mesure doit rester soumis au consentement du visiteur."
+
+#: src/Admin/SettingsPage.php:236
+msgid "IndexNow key"
+msgstr "Clé IndexNow"
+
+#. translators: %s: URL of the key file
+#: src/Admin/SettingsPage.php:240
+#, php-format
+msgid "Key file: %s"
+msgstr "Fichier de la clé : %s"
+
+#: src/Admin/SettingsPage.php:246
+msgid "Create a new key"
+msgstr "Créer une nouvelle clé"
+
+#: src/Admin/SettingsPage.php:253
+msgid "You are not allowed to do this."
+msgstr "Vous n’avez pas la permission de faire cela."
+
+#: src/Modules/CodeInjection.php:28
+msgid "Code before </head>"
+msgstr "Code avant </head>"
+
+#: src/Modules/CodeInjection.php:29
+msgid "Code after <body>"
+msgstr "Code après <body>"
+
+#: src/Modules/CodeInjection.php:30
+msgid "Code before </body>"
+msgstr "Code avant </body>"
+
+#. translators: %s: post title
+#: src/Modules/ContentDuplication.php:37
+#, php-format
+msgid "Duplicate “%s”"
+msgstr "Dupliquer « %s »"
+
+#: src/Modules/ContentDuplication.php:38
+msgid "Duplicate"
+msgstr "Dupliquer"
+
+#: src/Modules/ContentDuplication.php:52
+msgid "Content not found."
+msgstr "Contenu introuvable."
+
+#: src/Modules/ContentDuplication.php:56
+msgid "You are not allowed to duplicate this content."
+msgstr "Vous n’avez pas la permission de dupliquer ce contenu."
+
+#. translators: %s: original post title
+#: src/Modules/ContentDuplication.php:64
+#, php-format
+msgid "%s (copy)"
+msgstr "%s (copie)"
+
+#: src/Modules/SvgUpload.php:75
+msgid "You are not allowed to upload SVG files."
+msgstr "Vous n’avez pas la permission d’envoyer des fichiers SVG."
+
+#: src/Modules/SvgUpload.php:77
+msgid "This SVG file could not be sanitized and was rejected."
+msgstr "Ce fichier SVG n’a pas pu être nettoyé et a été refusé."
+
+#: src/Modules/SvgUpload.php:92
+msgid "SVG files cannot be uploaded this way."
+msgstr "Les fichiers SVG ne peuvent pas être envoyés de cette façon."
+
+#, php-format
