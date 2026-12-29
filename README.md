@@ -72,6 +72,11 @@ Images displayed with `<img>` are not affected: browsers never run scripts in th
 
 Every action checks a nonce and the user's capabilities; settings are sanitized on save. SVG files are sanitized by a maintained library (1.1.1, see `lib/svg-sanitize/VERSION`); keep an eye on its [security advisories](https://github.com/darylldoyle/svg-sanitizer/security). Please report vulnerabilities privately through GitHub's security advisories rather than in a public issue.
 
+## Changelog
+
+### 1.0.0
+* First public version: settings page in tabs, modules on or off, post types for duplication and IndexNow, roles for SVG, revisions limit, editable new-tab warning, French translation.
+
 ## License
 
 GPL-2.0-or-later. Bundled library: enshrined/svg-sanitize, GPL-2.0-or-later.
