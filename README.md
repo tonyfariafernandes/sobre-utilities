@@ -74,6 +74,9 @@ Every action checks a nonce and the user's capabilities; settings are sanitized 
 
 ## Changelog
 
+### 1.2.1
+* Settings: the settings of a disabled module are shown disabled, with a link to the Modules tab, and kept as they are when the tab is saved.
+
 ### 1.2.0
 * New-tab links: a visible arrow ↗ after links opening a new tab, in CSS, also for links added by scripts. On by default, can be turned off in the settings. Decorative (screen readers read the title), not shown after links holding an image.
 

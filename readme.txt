@@ -4,7 +4,7 @@ Tags: duplicate post, svg, code injection, revisions, indexnow
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.0
+Stable tag: 1.2.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -24,9 +24,16 @@ Small, focused utilities for WordPress in one plugin. Each module can be turned 
 
 Modules that change uploads or send data to a third party are off until you enable them.
 
-= External service =
+The full documentation is in the README of the development repository: https://github.com/tonyfariafernandes/sobre-utilities
 
-The IndexNow module, when enabled, sends the URL of each published or updated public content, the site host name and the site's IndexNow key to https://api.indexnow.org (IndexNow terms: https://www.indexnow.org/terms). Nothing is sent while the module is off, or on sites that are not in production.
+== External services ==
+
+Sobre Utilities connects to one external service, IndexNow, and only when its IndexNow module is enabled (it is off by default).
+
+* **IndexNow** (https://www.indexnow.org/): an open protocol shared by several search engines (Bing and others, not Google), to tell them that a page of the site was published or updated.
+* **What is sent, and when**: each time public content of a chosen post type is published or updated, its address, the host name of the site, the IndexNow key of the site and the address of its key file are sent to https://api.indexnow.org/indexnow. No content, no personal data, nothing about the visitors. Content excluded from search engines in Yoast SEO or Rank Math is not sent.
+* Nothing is sent while the module is off, or on sites that are not in production.
+* IndexNow terms: https://www.indexnow.org/terms
 
 == Installation ==
 
@@ -91,6 +98,9 @@ Every action checks a nonce and the user's capabilities; settings are sanitized 
 English, French.
 
 == Changelog ==
+
+= 1.2.1 =
+* Settings: the settings of a disabled module are shown disabled, with a link to the Modules tab, and kept as they are when the tab is saved.
 
 = 1.2.0 =
 * New-tab links: a visible arrow ↗ after links opening a new tab, in CSS, also for links added by scripts. On by default, can be turned off in the settings. Decorative (screen readers read the title), not shown after links holding an image.
