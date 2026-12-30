@@ -3,7 +3,7 @@
  * Plugin Name:       Sobre Utilities
  * Plugin URI:        https://github.com/tonyfariafernandes/sobre-utilities
  * Description:       Small, focused utilities in one plugin: content duplication, sanitized SVG uploads, code injection, revisions limit, e-mail obfuscation, IndexNow and accessible new-tab links. Each module can be turned on or off.
- * Version:           1.2.0
+ * Version:           1.2.1
  * Requires at least: 6.5
  * Requires PHP:      7.4
  * Author:            Tony Faria-Fernandes
@@ -16,7 +16,7 @@
 
 defined('ABSPATH') || exit;
 
-define('SOBRE_UTILITIES_VERSION', '1.2.0');
+define('SOBRE_UTILITIES_VERSION', '1.2.1');
 define('SOBRE_UTILITIES_FILE', __FILE__);
 define('SOBRE_UTILITIES_DIR', __DIR__);
 
