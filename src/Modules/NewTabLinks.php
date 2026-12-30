@@ -94,7 +94,7 @@ final class NewTabLinks {
 		wp_register_script('sobre-utilities-new-tab', false, [], SOBRE_UTILITIES_VERSION, ['in_footer' => true]);
 		wp_enqueue_script('sobre-utilities-new-tab');
 		wp_add_inline_script('sobre-utilities-new-tab', sprintf(
-			'(function(s,k){function t(){document.querySelectorAll(\'a[target="_blank"]:not([title])\').forEach(function(a){var l=(a.getAttribute("aria-label")||a.textContent||"");k.forEach(function(x){l=l.split(x).join("");});l=l.replace(/\s+/g," ").trim();if(!l){var i=a.querySelector("img[alt]");l=i?i.alt:"";}if(l)a.title=l+" "+s;});}document.addEventListener("DOMContentLoaded",t);window.addEventListener("load",function(){setTimeout(t,500);});})(%s,%s);',
+			'((suffix, known) => { const apply = () => { document.querySelectorAll(\'a[target="_blank"]:not([title])\').forEach((link) => { let label = link.getAttribute("aria-label") || link.textContent || ""; known.forEach((k) => { label = label.split(k).join(""); }); label = label.replace(/\s+/g, " ").trim(); if (!label) { const img = link.querySelector("img[alt]"); label = img ? img.alt : ""; } if (label) { link.title = label + " " + suffix; } }); }; document.addEventListener("DOMContentLoaded", apply); window.addEventListener("load", () => setTimeout(apply, 500)); })(%s, %s);',
 			// JSON_HEX_TAG: a "</script>" in a label can never close the inline script
 			wp_json_encode(Settings::new_tab_label(), JSON_HEX_TAG | JSON_HEX_AMP),
 			wp_json_encode(self::known_labels(), JSON_HEX_TAG | JSON_HEX_AMP)
