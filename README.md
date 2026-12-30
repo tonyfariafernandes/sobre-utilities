@@ -74,6 +74,12 @@ Every action checks a nonce and the user's capabilities; settings are sanitized 
 
 ## Changelog
 
+### 1.0.1
+* E-mail obfuscation and new-tab links read the HTML with the HTML API of WordPress instead of regular expressions. From WordPress 6.9, e-mail obfuscation uses the template output buffer of WordPress.
+* Fixed: an address written with HTML entities is now obfuscated; a `data-href="mailto:..."` attribute is no longer rewritten; a `mailto:` link with a `>` in one of its attributes is now obfuscated; the markup inside a link whose label is the address (bold...) is kept.
+* Fixed: links written with `target='_blank'` (single quotes) now get their title; `data-target="_blank"` is no longer taken for a new tab.
+* The inline script of new-tab links uses modern JavaScript.
+
 ### 1.0.0
 * First public version: settings page in tabs, modules on or off, post types for duplication and IndexNow, roles for SVG, revisions limit, editable new-tab warning, French translation.
 
