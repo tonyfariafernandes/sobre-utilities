@@ -2,8 +2,8 @@
 /**
  * New-tab links: links opening a new tab (target="_blank") get a title repeating their label followed by
  * "(new window)", so that visitors are warned (accessibility criteria such as WCAG 3.2.5 or France's RGAA 13.2).
- * Server-side in blocks, and with a small script for links added later (cookie banners, widgets).
- * The label is editable in the settings; empty = translated default.
+ * Server-side in blocks, read with the HTML API of WordPress, and with a small script for links added later
+ * (cookie banners, widgets). The label is editable in the settings; empty = translated default.
  */
 
 namespace Sobre\Utilities\Modules;
@@ -24,32 +24,69 @@ final class NewTabLinks {
 		return array_unique([Settings::new_tab_label(), '(new window)', '(new tab)', '(nouvelle fenêtre)', '(nouvel onglet)']);
 	}
 
+	/** The link at the cursor opens a new tab and has no title yet. */
+	private static function needs_title(\WP_HTML_Tag_Processor $processor): bool {
+		$target = $processor->get_attribute('target');
+
+		return !$processor->is_tag_closer() && is_string($target) && strtolower(trim($target)) === '_blank' && $processor->get_attribute('title') === null;
+	}
+
+	/** The label of a link: its text, otherwise its aria-label, otherwise the alt of its first image. */
+	private static function label(array $link): string {
+		$label = trim(preg_replace('/\s+/u', ' ', $link['text']) ?? $link['text']);
+
+		return $label !== '' ? $label : ($link['aria'] !== '' ? $link['aria'] : $link['alt']);
+	}
+
 	public function blocks($html) {
-		if (strpos($html, '_blank') === false) {
+		if (!is_string($html) || stripos($html, '_blank') === false) {
 			return $html;
 		}
 
+		// 1. The labels of the links that need a title, in order (links do not nest: a link ends at the next one)
+		$labels = [];
+		$link = null;
+		$reader = new \WP_HTML_Tag_Processor($html);
+		while ($reader->next_token()) {
+			$token = $reader->get_token_name();
+			if ($token === 'A') {
+				if ($link !== null) {
+					$labels[] = self::label($link);
+					$link = null;
+				}
+				if (self::needs_title($reader)) {
+					$aria = $reader->get_attribute('aria-label');
+					$link = ['text' => '', 'aria' => is_string($aria) ? $aria : '', 'alt' => ''];
+				}
+			} elseif ($link !== null && $token === '#text') {
+				$link['text'] .= $reader->get_modifiable_text();
+			} elseif ($link !== null && $token === 'IMG' && $link['alt'] === '' && is_string($reader->get_attribute('alt'))) {
+				$link['alt'] = $reader->get_attribute('alt');
+			}
+		}
+		if ($link !== null) {
+			$labels[] = self::label($link);
+		}
+		if (!$labels) {
+			return $html;
+		}
+
+		// 2. Their title: the label, without a warning already there, and ours
 		$suffix = Settings::new_tab_label();
 		$known = self::known_labels();
+		$i = 0;
+		$writer = new \WP_HTML_Tag_Processor($html);
+		while ($writer->next_tag('A')) {
+			if (!self::needs_title($writer)) {
+				continue;
+			}
+			$label = $labels[$i++] ?? '';
+			if ($label !== '') {
+				$writer->set_attribute('title', trim(str_replace($known, '', $label)) . ' ' . $suffix);
+			}
+		}
 
-		return preg_replace_callback('#<a\s([^>]*target="_blank"[^>]*)>(.*?)</a>#s', function ($m) use ($suffix, $known) {
-			if (preg_match('#\stitle=#', ' ' . $m[1])) {
-				return $m[0];
-			}
-			$label = trim(preg_replace('/\s+/u', ' ', html_entity_decode(wp_strip_all_tags($m[2]), ENT_QUOTES, 'UTF-8')));
-			if ($label === '' && preg_match('#aria-label="([^"]*)"#', $m[1], $found)) {
-				$label = html_entity_decode($found[1], ENT_QUOTES, 'UTF-8');
-			}
-			if ($label === '' && preg_match('#<img[^>]*\salt="([^"]+)"#', $m[2], $found)) {
-				$label = html_entity_decode($found[1], ENT_QUOTES, 'UTF-8');
-			}
-			if ($label === '') {
-				return $m[0];
-			}
-			$label = trim(str_replace($known, '', $label));
-
-			return '<a ' . $m[1] . ' title="' . esc_attr($label . ' ' . $suffix) . '">' . $m[2] . '</a>';
-		}, $html) ?? $html;
+		return $writer->get_updated_html();
 	}
 
 	/** Same title for links opening a new tab added by scripts after the page is built. */
