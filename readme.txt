@@ -18,7 +18,7 @@ Small, focused utilities for WordPress in one plugin. Each module can be turned 
 * **SVG uploads** (off by default): SVG files for the roles you choose. Every file is sanitized on upload with enshrined/svg-sanitize (bundled); a file that cannot be sanitized is rejected. Previews and dimensions in the media library.
 * **Code injection** (on by default): code before `</head>`, after `<body>` and before `</body>` on the public site (analytics, pixels, consent scripts). Raw code for users with `unfiltered_html`, sanitized for others.
 * **Revisions limit** (off by default): a number of revisions to keep for every post type. `WP_POST_REVISIONS` in `wp-config.php` always wins.
-* **E-mail obfuscation** (on by default): e-mail addresses and `mailto:` links are hidden from harvesters and restored for visitors on the first interaction.
+* **E-mail obfuscation** (on by default): e-mail addresses and `mailto:` links are hidden from harvesters and restored for visitors on the first interaction. The HTML is read with the HTML API of WordPress.
 * **IndexNow** (off by default): published or updated public content is sent to Bing and the other IndexNow engines (not Google), at the end of the request, without waiting. Choose the post types. Production sites only; `noindex` content in Yoast SEO or Rank Math is skipped. The key file is served by WordPress, no file on disk.
 * **New-tab links** (off by default): links with `target="_blank"` get a `title` repeating their label followed by "(new window)", editable, as accessibility guidelines require.
 
