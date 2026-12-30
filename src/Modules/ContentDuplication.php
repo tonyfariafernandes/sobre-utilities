@@ -2,6 +2,7 @@
 /**
  * Content duplication: a "Duplicate" link in the lists of the selected post types.
  * The copy is a draft with the same terms and meta. WooCommerce products keep their own duplication.
+ * WordPress 7.2+: also the "Duplicate" action of WordPress itself in the block editor and the site editor.
  */
 
 namespace Sobre\Utilities\Modules;
@@ -21,6 +22,31 @@ final class ContentDuplication {
 		add_filter('page_row_actions', [$this, 'row_action'], 10, 2);
 		add_filter('post_row_actions', [$this, 'row_action'], 10, 2);
 		add_action('admin_action_' . self::ACTION, [$this, 'duplicate']);
+		add_action('wp_entity_actions_api_init', [$this, 'entity_actions']);
+	}
+
+	/**
+	 * WordPress 7.2 has a "Duplicate" action for the block editor and the site editor (Entity Actions API), with its
+	 * script module, but only registers it when the Gutenberg plugin is active. The same action, with the module of
+	 * WordPress, is registered for the post types that can be duplicated: no script of ours. Where it is already
+	 * registered (Gutenberg), nothing is added. The copy is made by the REST API with the rights of the user: a draft
+	 * with its title, content, excerpt, featured image, terms and the meta shown in the REST API.
+	 */
+	public function entity_actions(): void {
+		foreach (get_post_types(['show_in_rest' => true], 'objects') as $type) {
+			if (in_array($type->name, ['attachment', 'wp_block', 'wp_template', 'wp_template_part'], true) || !$this->type_allowed($type->name)) {
+				continue;
+			}
+			if (in_array('duplicate-post', array_column(wp_get_registered_entity_actions('postType', $type->name), 'id'), true)) {
+				continue;
+			}
+			wp_register_entity_actions('sobre-utilities', 'postType', $type->name, [[
+				'id' => 'duplicate-post',
+				'label' => __('Duplicate', 'sobre-utilities'),
+				'modalHeader' => __('Duplicate', 'sobre-utilities'),
+				'modalFocusOnMount' => 'firstContentElement',
+			]], '@wordpress/core-actions/post_type_supports');
+		}
 	}
 
 	public function row_action($actions, $post) {
@@ -95,23 +121,26 @@ final class ContentDuplication {
 		exit;
 	}
 
-	private function can_duplicate($post): bool {
+	/** The post type can be duplicated, and the user can create contents of this type. */
+	private function type_allowed(string $post_type): bool {
 		// WooCommerce has its own product duplication (SKU, variations, stock): a raw meta copy would break it
-		if ($post->post_type === 'product' && class_exists('WooCommerce')) {
+		if ($post_type === 'product' && class_exists('WooCommerce')) {
 			return false;
 		}
 
 		$types = (array) Settings::get('duplication_post_types');
-		if ($types && !in_array($post->post_type, $types, true)) {
+		if ($types && !in_array($post_type, $types, true)) {
 			return false;
 		}
 
-		$object = get_post_type_object($post->post_type);
+		$object = get_post_type_object($post_type);
 
+		return $object && current_user_can($object->cap->create_posts);
+	}
+
+	private function can_duplicate($post): bool {
 		// Creating this post type is not enough: the user must also be able to edit the original,
 		// otherwise a contributor could read someone else's drafts or protected content through the copy.
-		return $object
-			&& current_user_can($object->cap->create_posts)
-			&& current_user_can('edit_post', $post->ID);
+		return $this->type_allowed($post->post_type) && current_user_can('edit_post', $post->ID);
 	}
 }

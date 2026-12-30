@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Sobre Utilities 1.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/tonyfariafernandes/sobre-utilities/issues\n"
-"POT-Creation-Date: 2026-12-21T15:02:37+00:00\n"
+"POT-Creation-Date: 2026-12-30T09:20:09+00:00\n"
 "PO-Revision-Date: 2026-12-21 15:00+0100\n"
 "Last-Translator: Tony Faria-Fernandes\n"
 "Language-Team: French\n"
@@ -50,8 +50,8 @@ msgid "Content duplication"
 msgstr "Duplication de contenu"
 
 #: src/Admin/SettingsPage.php:65
-msgid "A “Duplicate” link in content lists. The copy is a draft with its terms and custom fields. WooCommerce products keep their own duplication."
-msgstr "Un lien « Dupliquer » dans les listes de contenus. La copie est créée en brouillon, avec ses termes et ses champs personnalisés. Les produits WooCommerce gardent leur propre duplication."
+msgid "A “Duplicate” link in content lists: the copy is a draft with its terms and custom fields. From WordPress 7.2, also the “Duplicate” action of WordPress in the block editor. WooCommerce products keep their own duplication."
+msgstr "Un lien « Dupliquer » dans les listes de contenus : la copie est créée en brouillon, avec ses termes et ses champs personnalisés. À partir de WordPress 7.2, aussi l’action « Dupliquer » de WordPress dans l’éditeur de blocs. Les produits WooCommerce gardent leur propre duplication."
 
 #: src/Admin/SettingsPage.php:66
 msgid "SVG uploads"
@@ -213,26 +213,27 @@ msgstr "Code après <body>"
 msgid "Code before </body>"
 msgstr "Code avant </body>"
 
+#: src/Modules/ContentDuplication.php:45 src/Modules/ContentDuplication.php:46
+#: src/Modules/ContentDuplication.php:64
+msgid "Duplicate"
+msgstr "Dupliquer"
+
 #. translators: %s: post title
-#: src/Modules/ContentDuplication.php:37
+#: src/Modules/ContentDuplication.php:63
 #, php-format
 msgid "Duplicate “%s”"
 msgstr "Dupliquer « %s »"
 
-#: src/Modules/ContentDuplication.php:38
-msgid "Duplicate"
-msgstr "Dupliquer"
-
-#: src/Modules/ContentDuplication.php:52
+#: src/Modules/ContentDuplication.php:78
 msgid "Content not found."
 msgstr "Contenu introuvable."
 
-#: src/Modules/ContentDuplication.php:56
+#: src/Modules/ContentDuplication.php:82
 msgid "You are not allowed to duplicate this content."
 msgstr "Vous n’avez pas la permission de dupliquer ce contenu."
 
 #. translators: %s: original post title
-#: src/Modules/ContentDuplication.php:64
+#: src/Modules/ContentDuplication.php:90
 #, php-format
 msgid "%s (copy)"
 msgstr "%s (copie)"
@@ -248,5 +249,3 @@ msgstr "Ce fichier SVG n’a pas pu être nettoyé et a été refusé."
 #: src/Modules/SvgUpload.php:92
 msgid "SVG files cannot be uploaded this way."
 msgstr "Les fichiers SVG ne peuvent pas être envoyés de cette façon."
-
-#, php-format
