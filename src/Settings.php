@@ -33,6 +33,7 @@ final class Settings {
 			'revisions_limit' => 3,
 			'indexnow_post_types' => [],
 			'new_tab_label' => '',
+			'new_tab_icon' => true,
 		];
 	}
 
@@ -83,6 +84,7 @@ final class Settings {
 		$clean['revisions_limit'] = max(0, min(100, (int) ($input['revisions_limit'] ?? 3)));
 
 		$clean['new_tab_label'] = sanitize_text_field((string) ($input['new_tab_label'] ?? ''));
+		$clean['new_tab_icon'] = !empty($input['new_tab_icon']);
 
 		// The settings page saves one tab at a time: the other tab's values are kept as they are
 		$tab = $input['_tab'] ?? null;

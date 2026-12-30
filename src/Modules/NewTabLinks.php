@@ -3,7 +3,8 @@
  * New-tab links: links opening a new tab (target="_blank") get a title repeating their label followed by
  * "(new window)", so that visitors are warned (accessibility criteria such as WCAG 3.2.5 or France's RGAA 13.2).
  * Server-side in blocks, read with the HTML API of WordPress, and with a small script for links added later
- * (cookie banners, widgets). The label is editable in the settings; empty = translated default.
+ * (cookie banners, widgets). The label is editable in the settings; empty = translated default. An arrow can also be
+ * shown after these links, in CSS: decorative, hidden from screen readers, which already get the title.
  */
 
 namespace Sobre\Utilities\Modules;
@@ -17,6 +18,9 @@ final class NewTabLinks {
 	public function __construct() {
 		add_filter('render_block', [$this, 'blocks']);
 		add_action('wp_enqueue_scripts', [$this, 'script']);
+		if (Settings::get('new_tab_icon')) {
+			add_action('wp_enqueue_scripts', [$this, 'icon']);
+		}
 	}
 
 	/** Labels already added by hand or by another tool, removed before adding ours. */
@@ -87,6 +91,16 @@ final class NewTabLinks {
 		}
 
 		return $writer->get_updated_html();
+	}
+
+	/**
+	 * A visible arrow after the links opening a new tab, also those added by scripts. Not after a link holding an image
+	 * (logo, picture): it would change the layout. Empty alternative text: screen readers skip it.
+	 */
+	public function icon(): void {
+		wp_register_style('sobre-utilities-new-tab', false, [], SOBRE_UTILITIES_VERSION);
+		wp_enqueue_style('sobre-utilities-new-tab');
+		wp_add_inline_style('sobre-utilities-new-tab', 'a[target="_blank" i]:not(:has(img, svg, picture))::after{content:"\\2197";content:"\\2197" / "";display:inline-block;margin-inline-start:.2em;font-size:.8em;line-height:1;text-decoration:none}');
 	}
 
 	/** Same title for links opening a new tab added by scripts after the page is built. */

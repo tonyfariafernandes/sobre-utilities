@@ -68,7 +68,7 @@ final class SettingsPage {
 			'revisions' => [__('Revisions limit', 'sobre-utilities'), __('Keeps a set number of revisions per content; older ones are deleted. A WP_POST_REVISIONS value set in wp-config.php always wins.', 'sobre-utilities')],
 			'email_obfuscation' => [__('E-mail obfuscation', 'sobre-utilities'), __('E-mail addresses and mailto: links on the public site are hidden from address harvesters and keep working for visitors.', 'sobre-utilities')],
 			'indexnow' => [__('IndexNow', 'sobre-utilities'), __('Each time public content is published or updated, its URL is sent to Bing and the other IndexNow search engines (not Google). Production sites only. Content excluded from search engines in Yoast SEO or Rank Math is not sent.', 'sobre-utilities')],
-			'new_tab' => [__('New-tab links', 'sobre-utilities'), __('Links opening a new tab get a title repeating their label followed by a warning, as accessibility guidelines require.', 'sobre-utilities')],
+			'new_tab' => [__('New-tab links', 'sobre-utilities'), __('Links opening a new tab get a title repeating their label followed by a warning, as accessibility guidelines require, and an arrow ↗ that can be turned off.', 'sobre-utilities')],
 		];
 	}
 
@@ -202,6 +202,13 @@ final class SettingsPage {
 						<td>
 							<input type="text" id="sobre-new-tab" class="regular-text" name="<?php echo esc_attr($name . '[new_tab_label]'); ?>" value="<?php echo esc_attr($s['new_tab_label']); ?>" placeholder="<?php echo esc_attr__('(new window)', 'sobre-utilities'); ?>">
 							<p class="description"><?php esc_html_e('Added after the link label in its title. Empty: the default text, in the site language.', 'sobre-utilities'); ?></p>
+						</td>
+					</tr>
+					<tr class="<?php echo $s['modules']['new_tab'] ? '' : 'sobre-off'; ?>">
+						<th scope="row"><?php esc_html_e('New-tab arrow', 'sobre-utilities'); ?></th>
+						<td>
+							<label><input type="checkbox" name="<?php echo esc_attr($name . '[new_tab_icon]'); ?>" value="1" <?php checked($s['new_tab_icon']); ?>> <?php esc_html_e('Show an arrow ↗ after links opening a new tab', 'sobre-utilities'); ?></label>
+							<p class="description"><?php esc_html_e('Not after links holding an image. Screen readers skip it: they read the title.', 'sobre-utilities'); ?></p>
 						</td>
 					</tr>
 		</table>

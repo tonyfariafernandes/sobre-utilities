@@ -1,22 +1,21 @@
-# Copyright (C) 2026 Tony Faria-Fernandes
-# This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
 "Project-Id-Version: Sobre Utilities 1.0.0\n"
 "Report-Msgid-Bugs-To: https://github.com/tonyfariafernandes/sobre-utilities/issues\n"
-"POT-Creation-Date: 2026-12-30T09:20:09+00:00\n"
-"PO-Revision-Date: 2026-12-21 15:00+0100\n"
 "Last-Translator: Tony Faria-Fernandes\n"
 "Language-Team: French\n"
-"Language: fr_FR\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-30T09:20:09+00:00\n"
+"PO-Revision-Date: 2026-12-21 15:00+0100\n"
+"Language: fr_FR\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: sobre-utilities\n"
 
 #. Plugin Name of the plugin
-#: sobre-utilities.php src/Admin/SettingsPage.php:32
+#: sobre-utilities.php
+#: src/Admin/SettingsPage.php:32
 #: src/Admin/SettingsPage.php:93
 msgid "Sobre Utilities"
 msgstr "Sobre Utilities"
@@ -41,7 +40,8 @@ msgstr ""
 msgid "https://adoptunsite.fr/"
 msgstr ""
 
-#: src/Admin/SettingsPage.php:41 src/Admin/SettingsPage.php:79
+#: src/Admin/SettingsPage.php:41
+#: src/Admin/SettingsPage.php:79
 msgid "Settings"
 msgstr "Réglages"
 
@@ -61,7 +61,8 @@ msgstr "Envoi de SVG"
 msgid "SVG files can be uploaded by the selected roles. Every file is sanitized on upload (scripts, events and remote references removed); a file that cannot be sanitized is rejected."
 msgstr "Les rôles choisis peuvent envoyer des fichiers SVG. Chaque fichier est nettoyé à l’envoi (scripts, événements et références externes retirés) ; un fichier qui ne peut pas être nettoyé est refusé."
 
-#: src/Admin/SettingsPage.php:67 src/Admin/SettingsPage.php:80
+#: src/Admin/SettingsPage.php:67
+#: src/Admin/SettingsPage.php:80
 msgid "Code injection"
 msgstr "Insertion de code"
 
@@ -98,8 +99,8 @@ msgid "New-tab links"
 msgstr "Liens nouvel onglet"
 
 #: src/Admin/SettingsPage.php:71
-msgid "Links opening a new tab get a title repeating their label followed by a warning, as accessibility guidelines require."
-msgstr "Les liens qui ouvrent un nouvel onglet reçoivent une infobulle qui reprend leur intitulé, suivie d’un avertissement, comme le demandent les règles d’accessibilité."
+msgid "Links opening a new tab get a title repeating their label followed by a warning, as accessibility guidelines require, and an arrow ↗ that can be turned off."
+msgstr "Les liens qui ouvrent un nouvel onglet reçoivent une infobulle qui reprend leur intitulé, suivie d’un avertissement, comme le demandent les règles d’accessibilité, et une flèche ↗ que l’on peut désactiver."
 
 #: src/Admin/SettingsPage.php:78
 msgid "Modules"
@@ -167,7 +168,8 @@ msgstr "Aucun coché : tous les types de contenu publics."
 msgid "New-tab warning"
 msgstr "Avertissement nouvel onglet"
 
-#: src/Admin/SettingsPage.php:203 src/Settings.php:67
+#: src/Admin/SettingsPage.php:203
+#: src/Settings.php:68
 msgid "(new window)"
 msgstr "(nouvelle fenêtre)"
 
@@ -175,29 +177,29 @@ msgstr "(nouvelle fenêtre)"
 msgid "Added after the link label in its title. Empty: the default text, in the site language."
 msgstr "Ajouté après l’intitulé du lien dans son infobulle. Vide : le texte par défaut, dans la langue du site."
 
-#: src/Admin/SettingsPage.php:217
+#: src/Admin/SettingsPage.php:224
 msgid "The code injection module is disabled: this code is kept but not added to the site."
 msgstr "Le module d’insertion de code est désactivé : ce code est conservé, mais n’est pas ajouté au site."
 
-#: src/Admin/SettingsPage.php:219
+#: src/Admin/SettingsPage.php:226
 msgid "Analytics, pixels, meta tags, consent scripts... A tracking script must stay subject to the visitor’s consent."
 msgstr "Mesure d’audience, pixels, balises meta, scripts de consentement... Un script de mesure doit rester soumis au consentement du visiteur."
 
-#: src/Admin/SettingsPage.php:236
+#: src/Admin/SettingsPage.php:243
 msgid "IndexNow key"
 msgstr "Clé IndexNow"
 
 #. translators: %s: URL of the key file
-#: src/Admin/SettingsPage.php:240
+#: src/Admin/SettingsPage.php:247
 #, php-format
 msgid "Key file: %s"
 msgstr "Fichier de la clé : %s"
 
-#: src/Admin/SettingsPage.php:246
+#: src/Admin/SettingsPage.php:253
 msgid "Create a new key"
 msgstr "Créer une nouvelle clé"
 
-#: src/Admin/SettingsPage.php:253
+#: src/Admin/SettingsPage.php:260
 msgid "You are not allowed to do this."
 msgstr "Vous n’avez pas la permission de faire cela."
 
@@ -213,7 +215,8 @@ msgstr "Code après <body>"
 msgid "Code before </body>"
 msgstr "Code avant </body>"
 
-#: src/Modules/ContentDuplication.php:45 src/Modules/ContentDuplication.php:46
+#: src/Modules/ContentDuplication.php:45
+#: src/Modules/ContentDuplication.php:46
 #: src/Modules/ContentDuplication.php:64
 msgid "Duplicate"
 msgstr "Dupliquer"
@@ -249,3 +252,15 @@ msgstr "Ce fichier SVG n’a pas pu être nettoyé et a été refusé."
 #: src/Modules/SvgUpload.php:92
 msgid "SVG files cannot be uploaded this way."
 msgstr "Les fichiers SVG ne peuvent pas être envoyés de cette façon."
+
+#: src/Admin/SettingsPage.php:208
+msgid "New-tab arrow"
+msgstr "Flèche nouvel onglet"
+
+#: src/Admin/SettingsPage.php:210
+msgid "Show an arrow ↗ after links opening a new tab"
+msgstr "Afficher une flèche ↗ après les liens qui ouvrent un nouvel onglet"
+
+#: src/Admin/SettingsPage.php:211
+msgid "Not after links holding an image. Screen readers skip it: they read the title."
+msgstr "Pas après les liens qui contiennent une image. Les lecteurs d’écran l’ignorent : ils lisent l’infobulle."
