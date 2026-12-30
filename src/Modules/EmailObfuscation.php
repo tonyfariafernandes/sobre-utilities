@@ -2,7 +2,10 @@
 /**
  * E-mail obfuscation: rewrites e-mail addresses and mailto: links in the final HTML of public pages, so that
  * address harvesters cannot read them, while they keep working for visitors (assets/js/email-obfuscation.js).
- * Skipped: admin, feeds, robots.txt, trackbacks, AJAX, Customizer, REST and non-HTML responses.
+ * The HTML is read with the HTML API of WordPress, not with regular expressions.
+ * WordPress 6.9+: the output buffer of the template, which WordPress only filters for HTML responses. Before, our
+ * own buffer, skipped in the admin, feeds, robots.txt, trackbacks, AJAX, REST and non-HTML responses.
+ * Skipped in both cases: the Customizer preview.
  */
 
 namespace Sobre\Utilities\Modules;
@@ -14,14 +17,24 @@ final class EmailObfuscation {
 	/** Inert target of obfuscated links, also used to recognize them. */
 	const DECOY = 'not@spam.me';
 
+	/** A plain e-mail address in a text. */
+	const PATTERN = '/([A-Z0-9._%+\-]+@[A-Z0-9.\-]+\.[A-Z]{2,})/i';
+
 	private $buffering = false;
 
 	public function __construct() {
-		add_action('template_redirect', [$this, 'start_buffer'], 0);
+		if (function_exists('wp_start_template_enhancement_output_buffer')) {
+			add_filter('wp_template_enhancement_output_buffer', [$this, 'filter_template']);
+			add_action('wp_template_enhancement_output_buffer_started', function () {
+				$this->buffering = !is_customize_preview();
+			});
+		} else {
+			add_action('template_redirect', [$this, 'start_buffer'], 0);
+		}
 		add_action('wp_enqueue_scripts', [$this, 'enqueue_script']);
 	}
 
-	/** Starts the buffer that processes the final HTML of a public page. */
+	/** Before WordPress 6.9: starts the buffer that processes the final HTML of a public page. */
 	public function start_buffer() {
 		if (is_admin() || is_feed() || is_robots() || is_trackback()
 			|| wp_doing_ajax() || is_customize_preview()
@@ -66,28 +79,6 @@ final class EmailObfuscation {
 			. $reversed . '</span>';
 	}
 
-	/** Obfuscated mailto link: inert target, real target base64-encoded in data-email. */
-	private static function link($target, $attrs, $label) {
-		$email = explode('?', $target)[0];
-
-		if (preg_match('/class=(["\'])(.*?)\1/i', $attrs)) {
-			$attrs = preg_replace('/class=(["\'])(.*?)\1/i', 'class="$2 sobre-obf-mail"', $attrs, 1);
-		} else {
-			$attrs .= ' class="sobre-obf-mail"';
-		}
-
-		// If the label IS the address, it is obfuscated too; otherwise it is kept.
-		$inner = trim(wp_strip_all_tags($label)) === $email ? self::text($email) : $label;
-
-		return sprintf(
-			'<a %s href="mailto:%s" data-email="%s">%s</a>',
-			trim($attrs),
-			self::DECOY,
-			base64_encode($target),
-			$inner
-		);
-	}
-
 	/** Obfuscated link for templates: sobre_utilities_obfuscate_email(). */
 	public static function email_link($email, $label = null) {
 		return sprintf(
@@ -98,13 +89,13 @@ final class EmailObfuscation {
 		);
 	}
 
-	/** Processing of the final HTML. */
-	public function filter_html($html) {
-		// Leaves non-HTML responses alone (JSON, XML, fragments...).
-		if (stripos($html, '<html') === false) {
-			return $html;
-		}
+	/** WordPress 6.9+: the template output buffer, HTML responses only. */
+	public function filter_template($html) {
+		return is_customize_preview() ? $html : self::process((string) $html);
+	}
 
+	/** Before WordPress 6.9: our own buffer. */
+	public function filter_html($html) {
 		// A response declared as something else than HTML (JSON containing HTML...) is left intact
 		foreach (headers_list() as $header) {
 			if (stripos($header, 'content-type:') === 0 && stripos($header, 'text/html') === false) {
@@ -112,41 +103,80 @@ final class EmailObfuscation {
 			}
 		}
 
-		// 1. mailto: links (link fields, hard-coded links in content or theme).
-		//    An already obfuscated link (HTML filtered twice) is left as is.
-		$links = preg_replace_callback(
-			'/<a\s([^>]*?)href=(["\'])mailto:([^"\']+)\2([^>]*)>(.*?)<\/a>/is',
-			function ($m) {
-				if (html_entity_decode($m[3]) === self::DECOY) {
-					return $m[0];
-				}
+		return self::process((string) $html);
+	}
 
-				return self::link(
-					html_entity_decode($m[3]),
-					trim($m[1] . ' ' . $m[4]),
-					$m[5]
-				);
-			},
-			$html
-		);
-
-		// On a PCRE failure (backtrack limit on a very heavy page...), preg_replace_callback
-		// returns null: keep the HTML intact rather than sending a blank page.
-		if ($links === null) {
+	/**
+	 * Processing of the final HTML, in one pass of the HTML API:
+	 * 1. mailto: links get the inert target, and their real target base64-encoded in data-email. An already
+	 *    obfuscated link (HTML filtered twice, template function) is left as is.
+	 * 2. Plain addresses in the text are obfuscated, link labels included. Comments, attributes and the content of
+	 *    script, style, textarea, title and noscript are not text for the HTML API, or are skipped.
+	 * On any failure, the HTML is kept intact rather than sending a blank page.
+	 */
+	public static function process(string $html): string {
+		// Leaves non-HTML responses alone (JSON, XML, fragments...).
+		if (stripos($html, '<html') === false) {
 			return $html;
 		}
 
-		// 2. Plain addresses, outside tags, comments and sensitive areas. Link text is processed too:
-		//    "Write to contact@site.fr" inside a link would stay readable otherwise. Labels obfuscated
-		//    in step 1 (reversed, split by the decoy) no longer match the pattern.
-		$text = preg_replace_callback(
-			'/(<!--.*?-->)|(<(script|style|textarea|head|noscript)\b.*?<\/\3>)|(<[^>]+>)|([A-Z0-9._%+\-]+@[A-Z0-9.\-]+\.[A-Z]{2,})/is',
-			function ($m) {
-				return !empty($m[5]) ? self::text($m[5]) : $m[0];
-			},
-			$links
-		);
+		try {
+			$processor = self::processor($html);
+			$in_noscript = false;
+			while ($processor->next_token()) {
+				$token = $processor->get_token_name();
+				if ($token === 'NOSCRIPT') {
+					$in_noscript = !$processor->is_tag_closer();
+				} elseif ($token === 'A' && !$processor->is_tag_closer()) {
+					self::link($processor);
+				} elseif ($token === '#text' && !$in_noscript) {
+					$text = $processor->get_modifiable_text();
+					$parts = strpos($text, '@') === false ? false : preg_split(self::PATTERN, $text, -1, PREG_SPLIT_DELIM_CAPTURE);
+					if (is_array($parts) && count($parts) > 1) {
+						$obfuscated = '';
+						foreach ($parts as $i => $part) {
+							// Odd parts are the addresses, the rest is text encoded again
+							$obfuscated .= $i % 2 ? self::text($part) : htmlspecialchars($part, ENT_NOQUOTES | ENT_SUBSTITUTE, 'UTF-8');
+						}
+						$processor->replace_token($obfuscated);
+					}
+				}
+			}
 
-		return $text ?? $links;
+			return $processor->get_updated_html();
+		} catch (\Throwable $e) {
+			return $html;
+		}
+	}
+
+	/** A mailto: link (at its opening tag): inert target, real target base64-encoded in data-email. */
+	private static function link($processor): void {
+		$href = $processor->get_attribute('href');
+		if (!is_string($href) || stripos(trim($href), 'mailto:') !== 0) {
+			return;
+		}
+
+		$target = substr(trim($href), 7);
+		if ($target === '' || $target === self::DECOY) {
+			return;
+		}
+
+		$processor->set_attribute('href', 'mailto:' . self::DECOY);
+		$processor->set_attribute('data-email', base64_encode($target));
+		$processor->add_class('sobre-obf-mail');
+	}
+
+	/**
+	 * The Tag Processor of WordPress, with one method that the HTML API has no public form of yet: replacing a text
+	 * node with markup. Same technique as WordPress itself (excerpt_remove_footnotes(), the template enhancement buffer).
+	 */
+	private static function processor(string $html) {
+		return new class($html) extends \WP_HTML_Tag_Processor {
+			public function replace_token(string $markup): void {
+				$this->set_bookmark('here');
+				$span = $this->bookmarks['here'];
+				$this->lexical_updates[] = new \WP_HTML_Text_Replacement($span->start, $span->length, $markup);
+			}
+		};
 	}
 }
