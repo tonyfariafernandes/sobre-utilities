@@ -124,10 +124,6 @@ msgstr "Sections des réglages"
 msgid "Enabled"
 msgstr "Activé"
 
-#: src/Admin/SettingsPage.php:155
-msgid "Settings of disabled modules are kept, and used once the module is enabled."
-msgstr "Les réglages d’un module désactivé sont conservés, et utilisés dès qu’il est activé."
-
 #: src/Admin/SettingsPage.php:158
 msgid "Duplicate these post types"
 msgstr "Types de contenu à dupliquer"
@@ -264,3 +260,9 @@ msgstr "Afficher une flèche ↗ après les liens qui ouvrent un nouvel onglet"
 #: src/Admin/SettingsPage.php:211
 msgid "Not after links holding an image. Screen readers skip it: they read the title."
 msgstr "Pas après les liens qui contiennent une image. Les lecteurs d’écran l’ignorent : ils lisent l’infobulle."
+
+msgid "Module disabled: its settings are kept."
+msgstr "Module désactivé : ses réglages sont conservés."
+
+msgid "Enable it in the Modules tab"
+msgstr "Activez-le dans l’onglet Modules"

@@ -47,7 +47,7 @@ final class SettingsPage {
 		if ($hook !== 'settings_page_' . self::PAGE) {
 			return;
 		}
-		wp_add_inline_style('wp-admin', '.sobre-list{columns:2 16em;margin:0}.sobre-list li{break-inside:avoid}.sobre-off{opacity:.55}');
+		wp_add_inline_style('wp-admin', '.sobre-list{columns:2 16em;margin:0}.sobre-list li{break-inside:avoid}.sobre-off{opacity:.55}.form-table fieldset{border:0;margin:0;padding:0;min-width:0}');
 		// WordPress's own code editor, only on the code tab
 		if (sanitize_key(wp_unslash($_GET['tab'] ?? '')) !== 'code') { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 			return;
@@ -152,67 +152,79 @@ final class SettingsPage {
 		$public_types = get_post_types(['public' => true], 'objects');
 		unset($public_types['attachment']);
 		?>
-		<p><?php esc_html_e('Settings of disabled modules are kept, and used once the module is enabled.', 'sobre-utilities'); ?></p>
 		<table class="form-table" role="presentation">
 					<tr class="<?php echo $s['modules']['duplication'] ? '' : 'sobre-off'; ?>">
 						<th scope="row"><?php esc_html_e('Duplicate these post types', 'sobre-utilities'); ?></th>
-						<td>
+						<td><fieldset<?php disabled(!$s['modules']['duplication']); ?>>
 							<ul class="sobre-list">
 								<?php foreach ($types as $type) : ?>
 									<li><label><input type="checkbox" name="<?php echo esc_attr($name . '[duplication_post_types][]'); ?>" value="<?php echo esc_attr($type->name); ?>" <?php checked(in_array($type->name, $s['duplication_post_types'], true)); ?>> <?php echo esc_html($type->labels->name); ?></label></li>
 								<?php endforeach; ?>
 							</ul>
 							<p class="description"><?php esc_html_e('None checked: every post type.', 'sobre-utilities'); ?></p>
-						</td>
+						</fieldset><?php $this->off_note($s, 'duplication'); ?></td>
 					</tr>
 					<tr class="<?php echo $s['modules']['svg'] ? '' : 'sobre-off'; ?>">
 						<th scope="row"><?php esc_html_e('Roles allowed to upload SVG', 'sobre-utilities'); ?></th>
-						<td>
+						<td><fieldset<?php disabled(!$s['modules']['svg']); ?>>
 							<ul class="sobre-list">
 								<?php foreach (wp_roles()->get_names() as $role => $role_name) : ?>
 									<li><label><input type="checkbox" name="<?php echo esc_attr($name . '[svg_roles][]'); ?>" value="<?php echo esc_attr($role); ?>" <?php checked(in_array($role, $s['svg_roles'], true)); ?>> <?php echo esc_html(translate_user_role($role_name)); ?></label></li>
 								<?php endforeach; ?>
 							</ul>
 							<p class="description"><?php esc_html_e('The role must also be able to upload files.', 'sobre-utilities'); ?></p>
-						</td>
+						</fieldset><?php $this->off_note($s, 'svg'); ?></td>
 					</tr>
 					<tr class="<?php echo $s['modules']['revisions'] ? '' : 'sobre-off'; ?>">
 						<th scope="row"><label for="sobre-revisions"><?php esc_html_e('Revisions to keep', 'sobre-utilities'); ?></label></th>
-						<td>
+						<td><fieldset<?php disabled(!$s['modules']['revisions']); ?>>
 							<input type="number" id="sobre-revisions" min="0" max="100" class="small-text" name="<?php echo esc_attr($name . '[revisions_limit]'); ?>" value="<?php echo esc_attr((string) $s['revisions_limit']); ?>">
 							<p class="description"><?php esc_html_e('For every post type (0 = no revisions).', 'sobre-utilities'); ?></p>
 							<?php if (WP_POST_REVISIONS !== true) : ?>
 								<p class="description"><strong><?php esc_html_e('WP_POST_REVISIONS is set in wp-config.php: it wins over these settings.', 'sobre-utilities'); ?></strong></p>
 							<?php endif; ?>
-						</td>
+						</fieldset><?php $this->off_note($s, 'revisions'); ?></td>
 					</tr>
 					<tr class="<?php echo $s['modules']['indexnow'] ? '' : 'sobre-off'; ?>">
 						<th scope="row"><?php esc_html_e('IndexNow: post types', 'sobre-utilities'); ?></th>
-						<td>
+						<td><fieldset<?php disabled(!$s['modules']['indexnow']); ?>>
 							<ul class="sobre-list">
 								<?php foreach ($public_types as $type) : ?>
 									<li><label><input type="checkbox" name="<?php echo esc_attr($name . '[indexnow_post_types][]'); ?>" value="<?php echo esc_attr($type->name); ?>" <?php checked(in_array($type->name, $s['indexnow_post_types'], true)); ?>> <?php echo esc_html($type->labels->name); ?></label></li>
 								<?php endforeach; ?>
 							</ul>
 							<p class="description"><?php esc_html_e('None checked: every public post type.', 'sobre-utilities'); ?></p>
-						</td>
+						</fieldset><?php $this->off_note($s, 'indexnow'); ?></td>
 					</tr>
 					<tr class="<?php echo $s['modules']['new_tab'] ? '' : 'sobre-off'; ?>">
 						<th scope="row"><label for="sobre-new-tab"><?php esc_html_e('New-tab warning', 'sobre-utilities'); ?></label></th>
-						<td>
+						<td><fieldset<?php disabled(!$s['modules']['new_tab']); ?>>
 							<input type="text" id="sobre-new-tab" class="regular-text" name="<?php echo esc_attr($name . '[new_tab_label]'); ?>" value="<?php echo esc_attr($s['new_tab_label']); ?>" placeholder="<?php echo esc_attr__('(new window)', 'sobre-utilities'); ?>">
 							<p class="description"><?php esc_html_e('Added after the link label in its title. Empty: the default text, in the site language.', 'sobre-utilities'); ?></p>
-						</td>
+						</fieldset><?php $this->off_note($s, 'new_tab'); ?></td>
 					</tr>
 					<tr class="<?php echo $s['modules']['new_tab'] ? '' : 'sobre-off'; ?>">
 						<th scope="row"><?php esc_html_e('New-tab arrow', 'sobre-utilities'); ?></th>
-						<td>
+						<td><fieldset<?php disabled(!$s['modules']['new_tab']); ?>>
 							<label><input type="checkbox" name="<?php echo esc_attr($name . '[new_tab_icon]'); ?>" value="1" <?php checked($s['new_tab_icon']); ?>> <?php esc_html_e('Show an arrow ↗ after links opening a new tab', 'sobre-utilities'); ?></label>
 							<p class="description"><?php esc_html_e('Not after links holding an image. Screen readers skip it: they read the title.', 'sobre-utilities'); ?></p>
-						</td>
+						</fieldset><?php $this->off_note($s, 'new_tab'); ?></td>
 					</tr>
 		</table>
 		<?php
+	}
+
+	/** Under the settings of a disabled module: they are kept, and changed once the module is enabled. */
+	private function off_note(array $s, string $module): void {
+		if (!empty($s['modules'][$module])) {
+			return;
+		}
+		printf(
+			'<p class="description">%s <a href="%s">%s</a></p>',
+			esc_html__('Module disabled: its settings are kept.', 'sobre-utilities'),
+			esc_url(admin_url('options-general.php?page=' . self::PAGE . '&tab=modules')),
+			esc_html__('Enable it in the Modules tab', 'sobre-utilities')
+		);
 	}
 
 	private function render_code(): void {

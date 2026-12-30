@@ -22,6 +22,15 @@ final class Settings {
 		'new_tab' => false,
 	];
 
+	/** Settings of each module: a disabled module shows them disabled, so the form does not send them. */
+	const MODULE_SETTINGS = [
+		'duplication' => ['duplication_post_types'],
+		'svg' => ['svg_roles'],
+		'revisions' => ['revisions_limit'],
+		'indexnow' => ['indexnow_post_types'],
+		'new_tab' => ['new_tab_label', 'new_tab_icon'],
+	];
+
 	/** @var array|null */
 	private static $cache = null;
 
@@ -96,6 +105,14 @@ final class Settings {
 				$clean = $stored;
 			} else {
 				$clean['modules'] = $stored['modules'];
+				// Disabled modules: their fields are not sent, their settings stay as they are
+				foreach (self::MODULE_SETTINGS as $module => $keys) {
+					if (empty($stored['modules'][$module])) {
+						foreach ($keys as $key) {
+							$clean[$key] = $stored[$key];
+						}
+					}
+				}
 			}
 		}
 
