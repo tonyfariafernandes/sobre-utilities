@@ -51,7 +51,7 @@ msgid "Content duplication"
 msgstr ""
 
 #: src/Admin/SettingsPage.php:65
-msgid "A “Duplicate” link in content lists: the copy is a draft with its terms and custom fields. From WordPress 7.2, also the “Duplicate” action of WordPress in the block editor. WooCommerce products keep their own duplication."
+msgid "A “Duplicate” link in content lists and, from WordPress 7.2, a “Duplicate” action in the ⋮ menu of the block editor. The copy is a draft. WooCommerce products keep their own duplication."
 msgstr ""
 
 #: src/Admin/SettingsPage.php:66

@@ -62,7 +62,7 @@ final class SettingsPage {
 	/** Module key => [label, description]. */
 	private function modules(): array {
 		return [
-			'duplication' => [__('Content duplication', 'sobre-utilities'), __('A “Duplicate” link in content lists: the copy is a draft with its terms and custom fields. From WordPress 7.2, also the “Duplicate” action of WordPress in the block editor. WooCommerce products keep their own duplication.', 'sobre-utilities')],
+			'duplication' => [__('Content duplication', 'sobre-utilities'), __('A “Duplicate” link in content lists and, from WordPress 7.2, a “Duplicate” action in the ⋮ menu of the block editor. The copy is a draft. WooCommerce products keep their own duplication.', 'sobre-utilities')],
 			'svg' => [__('SVG uploads', 'sobre-utilities'), __('SVG files can be uploaded by the selected roles. Every file is sanitized on upload (scripts, events and remote references removed); a file that cannot be sanitized is rejected.', 'sobre-utilities')],
 			'code_injection' => [__('Code injection', 'sobre-utilities'), __('Code typed in the “Code injection” tab is added to the public site, never to the admin.', 'sobre-utilities')],
 			'revisions' => [__('Revisions limit', 'sobre-utilities'), __('Keeps a set number of revisions per content; older ones are deleted. A WP_POST_REVISIONS value set in wp-config.php always wins.', 'sobre-utilities')],

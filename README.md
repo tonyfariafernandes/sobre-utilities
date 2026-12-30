@@ -4,7 +4,7 @@ Small, focused utilities for WordPress in one plugin. Each module can be turned 
 
 | Module | What it does | Default |
 |---|---|---|
-| **Content duplication** | A “Duplicate” link in content lists. The copy is a draft with its terms and custom fields. From WordPress 7.2, also the “Duplicate” action of WordPress in the block editor. Choose the post types. WooCommerce products keep their own duplication. | on |
+| **Content duplication** | A “Duplicate” link in content lists and, from WordPress 7.2, a “Duplicate” action in the ⋮ menu of the block editor. The copy made from the list keeps its terms and custom fields. Choose the post types. WooCommerce products keep their own duplication. | on |
 | **SVG uploads** | SVG files for the roles you choose. Every file is sanitized on upload with [enshrined/svg-sanitize](https://github.com/darylldoyle/svg-sanitizer) (bundled); a file that cannot be sanitized is rejected. Previews and dimensions in the media library. | off |
 | **Code injection** | Code before `</head>`, after `<body>` and before `</body>` on the public site (analytics, pixels, consent scripts). Raw code for users with `unfiltered_html`, sanitized for others. | on |
 | **Revisions limit** | A number of revisions to keep for every post type. `WP_POST_REVISIONS` in `wp-config.php` always wins. | off |

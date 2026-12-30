@@ -50,8 +50,8 @@ msgid "Content duplication"
 msgstr "Duplication de contenu"
 
 #: src/Admin/SettingsPage.php:65
-msgid "A “Duplicate” link in content lists: the copy is a draft with its terms and custom fields. From WordPress 7.2, also the “Duplicate” action of WordPress in the block editor. WooCommerce products keep their own duplication."
-msgstr "Un lien « Dupliquer » dans les listes de contenus : la copie est créée en brouillon, avec ses termes et ses champs personnalisés. À partir de WordPress 7.2, aussi l’action « Dupliquer » de WordPress dans l’éditeur de blocs. Les produits WooCommerce gardent leur propre duplication."
+msgid "A “Duplicate” link in content lists and, from WordPress 7.2, a “Duplicate” action in the ⋮ menu of the block editor. The copy is a draft. WooCommerce products keep their own duplication."
+msgstr "Un lien « Dupliquer » dans les listes de contenus et, à partir de WordPress 7.2, une action « Dupliquer » dans le menu ⋮ de l’éditeur de blocs. La copie est créée en brouillon. Les produits WooCommerce gardent leur propre duplication."
 
 #: src/Admin/SettingsPage.php:66
 msgid "SVG uploads"

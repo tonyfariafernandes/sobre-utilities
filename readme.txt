@@ -14,7 +14,7 @@ Small, focused utilities in one plugin: duplication, safe SVG, code injection, r
 
 Small, focused utilities for WordPress in one plugin. Each module can be turned on or off in Settings > Sobre Utilities, and only enabled modules are loaded.
 
-* **Content duplication** (on by default): a "Duplicate" link in content lists. The copy is a draft with its terms and custom fields. From WordPress 7.2, also the "Duplicate" action of WordPress in the block editor. Choose the post types. WooCommerce products keep their own duplication.
+* **Content duplication** (on by default): a "Duplicate" link in content lists and, from WordPress 7.2, a "Duplicate" action in the ⋮ menu of the block editor. The copy is a draft; the one made from the list keeps its terms and custom fields. Choose the post types. WooCommerce products keep their own duplication.
 * **SVG uploads** (off by default): SVG files for the roles you choose. Every file is sanitized on upload with enshrined/svg-sanitize (bundled); a file that cannot be sanitized is rejected. Previews and dimensions in the media library.
 * **Code injection** (on by default): code before `</head>`, after `<body>` and before `</body>` on the public site (analytics, pixels, consent scripts). Raw code for users with `unfiltered_html`, sanitized for others.
 * **Revisions limit** (off by default): a number of revisions to keep for every post type. `WP_POST_REVISIONS` in `wp-config.php` always wins.
