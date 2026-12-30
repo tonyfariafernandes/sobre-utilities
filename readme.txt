@@ -4,7 +4,7 @@ Tags: duplicate post, svg, code injection, revisions, indexnow
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -20,7 +20,7 @@ Small, focused utilities for WordPress in one plugin. Each module can be turned 
 * **Revisions limit** (off by default): a number of revisions to keep for every post type. `WP_POST_REVISIONS` in `wp-config.php` always wins.
 * **E-mail obfuscation** (on by default): e-mail addresses and `mailto:` links are hidden from harvesters and restored for visitors on the first interaction. The HTML is read with the HTML API of WordPress.
 * **IndexNow** (off by default): published or updated public content is sent to Bing and the other IndexNow engines (not Google), at the end of the request, without waiting. Choose the post types. Production sites only; `noindex` content in Yoast SEO or Rank Math is skipped. The key file is served by WordPress, no file on disk.
-* **New-tab links** (off by default): links with `target="_blank"` get a `title` repeating their label followed by "(new window)", editable, as accessibility guidelines require.
+* **New-tab links** (off by default): links with `target="_blank"` get a `title` repeating their label followed by "(new window)", editable, as accessibility guidelines require, and a visible arrow ↗ (can be turned off; not after links holding an image).
 
 Modules that change uploads or send data to a third party are off until you enable them.
 
@@ -91,6 +91,9 @@ Every action checks a nonce and the user's capabilities; settings are sanitized 
 English, French.
 
 == Changelog ==
+
+= 1.2.0 =
+* New-tab links: a visible arrow ↗ after links opening a new tab, in CSS, also for links added by scripts. On by default, can be turned off in the settings. Decorative (screen readers read the title), not shown after links holding an image.
 
 = 1.1.0 =
 * WordPress 7.2+: the "Duplicate" action of WordPress (Entity Actions API) in the block editor and the site editor, for the post types that can be duplicated, with the script of WordPress. Not added when WordPress already registers it (Gutenberg plugin). The "Duplicate" link of the content lists does not change.
