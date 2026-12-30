@@ -74,6 +74,9 @@ Every action checks a nonce and the user's capabilities; settings are sanitized 
 
 ## Changelog
 
+### 1.1.0
+* WordPress 7.2+: the “Duplicate” action of WordPress (Entity Actions API) in the block editor and the site editor, for the post types that can be duplicated, with the script of WordPress. Not added when WordPress already registers it (Gutenberg plugin). The “Duplicate” link of the content lists does not change.
+
 ### 1.0.1
 * E-mail obfuscation and new-tab links read the HTML with the HTML API of WordPress instead of regular expressions. From WordPress 6.9, e-mail obfuscation uses the template output buffer of WordPress.
 * Fixed: an address written with HTML entities is now obfuscated; a `data-href="mailto:..."` attribute is no longer rewritten; a `mailto:` link with a `>` in one of its attributes is now obfuscated; the markup inside a link whose label is the address (bold...) is kept.

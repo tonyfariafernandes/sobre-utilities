@@ -4,7 +4,7 @@ Tags: duplicate post, svg, code injection, revisions, indexnow
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.1
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -91,6 +91,9 @@ Every action checks a nonce and the user's capabilities; settings are sanitized 
 English, French.
 
 == Changelog ==
+
+= 1.1.0 =
+* WordPress 7.2+: the "Duplicate" action of WordPress (Entity Actions API) in the block editor and the site editor, for the post types that can be duplicated, with the script of WordPress. Not added when WordPress already registers it (Gutenberg plugin). The "Duplicate" link of the content lists does not change.
 
 = 1.0.1 =
 * E-mail obfuscation and new-tab links read the HTML with the HTML API of WordPress instead of regular expressions. From WordPress 6.9, e-mail obfuscation uses the template output buffer of WordPress.
